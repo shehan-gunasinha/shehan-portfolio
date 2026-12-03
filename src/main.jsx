@@ -63,6 +63,8 @@ const certifications = [
   { title: 'DevOps Foundations', issuer: 'LinkedIn', date: 'Nov-2026', image: 'certificates/cert1.jpg', credential: 'https://www.linkedin.com/learning/certificates/8ead7a65a7dbd982af899631c66928de806b350d00962b38c4ac8ad1d1b5fd7e' },
   { title: 'Advanced Prompt Engineering', issuer: 'Simplilearn', date: 'Nov-2026', image: 'certificates/cert3.jpg', credential: 'https://simpli-web.app.link/e/xErjbc5WK7b' },
   { title: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services (AWS)', date: 'Nov-2026', image: 'certificates/cert2.jpg', credential: '' },
+  { title: 'Artificial Intelligence for Cybersecurity', issuer: 'LinkedIn', date: 'Dec-2026', image: 'certificates/cert4.jpg', credential: 'https://www.linkedin.com/learning/certificates/a5372a98c09c6dcfc7ea737da23fd7280996d42de331cc6213e1ac6a4325520a' },
+
   // image: 'certs/name.png'  credential: 'https://verify-link'
 ];
 const experience = [{ role: 'Software Engineering Intern', company: 'FineXa Tech (Pvt) Ltd', period: '2026', details: ['Contributed to Order Management System (OMS) development and maintenance.', 'Worked with Java, Spring-based services, database operations, and messaging-oriented architecture.', 'Investigated issues and implemented backend improvements with attention to reliability and maintainability.'] }];
