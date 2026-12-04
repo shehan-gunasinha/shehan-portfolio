@@ -6,8 +6,40 @@
     <meta name="theme-color" content="#080b12" />
     <meta name="description" content="Shehan Gunasinha — Software Engineer portfolio, projects, experience and skills." />
     <title>Shehan Gunasinha | Software Engineer</title>
-    <script type="module" crossorigin src="./assets/index-CVF-GWYj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DI3SToJr.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate icon" href="./favicon.svg" />
+    <style>
+      html,body{margin:0;background:#080b12}
+      #preloader{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(ellipse at 50% 38%,rgba(84,58,150,.30),transparent 60%),#080b12;transition:opacity .6s ease,visibility .6s ease}
+      #preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+      .pl-badge{position:relative;width:80px;height:80px;display:grid;place-items:center;border-radius:22px;border:1px solid rgba(157,130,255,.25);background:rgba(255,255,255,.02);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+      .pl-ring{position:absolute;inset:-7px;border-radius:50%;border:2px solid transparent;border-top-color:#b2a0ff;border-right-color:#7bd9e8;animation:pl-spin 1s linear infinite}
+      .pl-mark{font-family:Manrope,Arial,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(120deg,#b2a0ff,#7bd9e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .pl-text{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8b93a5}
+      .pl-text i{font-style:normal;animation:pl-blink 1.2s infinite}
+      .pl-text i:nth-child(2){animation-delay:.2s}
+      .pl-text i:nth-child(3){animation-delay:.4s}
+      @keyframes pl-spin{to{transform:rotate(360deg)}}
+      @keyframes pl-blink{0%,20%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+      @media(prefers-reduced-motion:reduce){.pl-ring,.pl-text i{animation:none}}
+    </style>
+    <script type="module" crossorigin src="./assets/index-Bgit-otO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BYQQ9qaH.css">
   </head>
-  <body><div id="root"></div></body>
+  <body>
+    <div id="preloader" role="status" aria-label="Loading portfolio">
+      <div class="pl-badge">
+        <span class="pl-ring"></span>
+        <span class="pl-mark">SG</span>
+      </div>
+      <p class="pl-text">Loading portfolio<i>.</i><i>.</i><i>.</i></p>
+    </div>
+    <div id="root"></div>
+    <script>
+      setTimeout(function () {
+        var el = document.getElementById('preloader');
+        if (el) { el.classList.add('is-hidden'); setTimeout(function () { el.remove(); }, 700); }
+      }, 6000);
+    </script>
+  </body>
 </html>

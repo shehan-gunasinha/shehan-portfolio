@@ -9,6 +9,7 @@ const asset = (p) => (/^(https?:)?\/\//.test(p) ? p : import.meta.env.BASE_URL +
 
 const PROFILE = {
   photo: 'profile/profile.jpg',
+  video: 'profile/profile-video.mp4',
   initials: 'SG',
   name: 'Shehan Gunasinha',
   role: 'Software Engineer',
@@ -29,36 +30,176 @@ const skills = [
   { icon: Database, title: 'Databases & Messaging', items: ['PostgreSQL', 'MySQL', 'Kafka', 'SQL'] },
   { icon: Workflow, title: 'Tools & Automation', items: ['Git', 'Docker', 'n8n', 'Maven', 'IntelliJ IDEA'] }
 ];
+
 const projects = [
-  { number: '01', title: 'CareerMate AI', type: 'AI · Career Platform', desc: 'A career support platform concept designed to help job seekers organize their search, discover opportunities, and make their job-hunting workflow more efficient.', tech: ['React', 'Spring Boot', 'AI', 'PostgreSQL'], github: 'https://github.com/shehan-gunasinha/careermate-AI', demo: '', media: [
-    { type: 'image', src: 'projects/careermat-ai/cm1.png' },
-    { type: 'image', src: 'projects/careermat-ai/cm2.png' },
-    { type: 'image', src: 'projects/careermat-ai/cm3.png' },
-    { type: 'video', src: 'projects/careermat-ai/cm_demo.mp4', caption: 'Demo' },
-    // { type: 'youtube', src: 'YOUTUBE_VIDEO_ID', caption: 'Walkthrough' }
-  ] },
-  { number: '02', title: 'Smart Canteen Management', type: 'Full-Stack Application', desc: 'A canteen management solution focused on streamlining food ordering and day-to-day operations through a digital workflow.', tech: ['Java', 'Spring Boot', 'React', 'Database'], github: 'https://github.com/shehan-gunasinha/e20-3yp-Smart-Canteen-Management-System', demo: '', media: [
+  {
+    number: '01',
+    title: 'CareerMate AI',
+    type: 'AI · Career Management Platform',
+    desc: 'An AI-powered career management platform designed to simplify the job search process. It helps job seekers discover relevant opportunities, identify skill gaps, manage applications, and improve their resumes through AI-assisted career guidance.',
+    role: 'Full-Stack Developer',
+    tech: ['React', 'Spring Boot', 'PostgreSQL', 'AI Integration'],
+    features: [
+      'AI-powered job recommendations',
+      'Resume creation and ATS optimization',
+      'Skill gap analysis',
+      'Job application tracking',
+      'AI career assistant'
+    ],
+    challenges: [
+      'Integrating AI capabilities into a career management workflow',
+      'Designing a centralized platform for multiple job-search activities'
+    ],
+    status: 'In Progress',
+    github: 'https://github.com/shehan-gunasinha/careermate-AI',
+    demo: '',
+    media: [
+      { type: 'image', src: 'projects/careermat-ai/cm1.png' },
+      { type: 'image', src: 'projects/careermat-ai/cm2.png' },
+      { type: 'image', src: 'projects/careermat-ai/cm3.png' },
+      {
+        type: 'video',
+        src: 'projects/careermat-ai/cm_demo.mp4',
+        caption: 'Project Demo'
+      }
+    ]
+  },
+
+  {
+    number: '02',
+    title: 'Smart Canteen Management',
+    type: 'Full-Stack · IoT Application',
+    desc: 'A smart canteen management system designed to streamline food ordering, payments, and daily canteen operations. Integrates RFID-based payments, fingerprint authentication, ESP32-CAM queue monitoring, and a Flutter mobile application for convenient and efficient canteen services.',
+    role: 'Team Project · Full-Stack & IoT Development',
+    tech: [
+      'Java',
+      'Spring Boot',
+      'Flutter',
+      'MariaDB',
+      'ESP32',
+      'RFID',
+      'IoT'
+    ],
+    features: [
+      'RFID-based cashless payments',
+      'Fingerprint-based authentication',
+      'ESP32-CAM queue monitoring',
+      'Mobile food ordering',
+      'Budget and balance management',
+      'Real-time canteen congestion monitoring'
+    ],
+    challenges: [
+      'Integrating hardware components with the software platform',
+      'Coordinating real-time data between the mobile application and backend'
+    ],
+    status: 'Completed',
+    github: 'https://github.com/shehan-gunasinha/e20-3yp-Smart-Canteen-Management-System',
+    demo: '',
+    media: [
       { type: 'image', src: 'projects/3yp/cms1.jpg' },
       { type: 'image', src: 'projects/3yp/cms2.jpg' },
       { type: 'image', src: 'projects/3yp/cms3.jpg' },
-      { type: 'image', src: 'projects/3yp/cms4.jpg' },
-   ] },
+      { type: 'image', src: 'projects/3yp/cms4.jpg' }
+    ]
+  },
 
-  { number: '03', title: 'JobMagnet', type: 'Web Application', desc: 'A job-search focused project that helps users navigate job opportunities and manage their application process in one place.', tech: ['Web Development', 'JavaScript', 'API'], github: 'https://github.com/shehan-gunasinha/jobMagnet', demo: '', media: [
+  {
+    number: '03',
+    title: 'JobMagnet',
+    type: 'Web Application',
+    desc: 'A web-based job management platform designed to simplify the job search process by helping users explore job opportunities, organize applications, and manage their career-search activities through a centralized interface.',
+    role: 'Developer',
+    tech: ['JavaScript', 'Web Development', 'API Integration'],
+    features: [
+      'Job opportunity management',
+      'Centralized job-search workflow',
+      'Application organization'
+    ],
+    challenges: [
+      'Building a user-friendly interface for managing job-search activities'
+    ],
+    status: 'Completed',
+    github: 'https://github.com/shehan-gunasinha/jobMagnet',
+    demo: '',
+    media: [
       { type: 'image', src: 'projects/jobmagnet/jm1.jpeg' },
       { type: 'image', src: 'projects/jobmagnet/jm2.jpeg' },
       { type: 'image', src: 'projects/jobmagnet/jm3.jpeg' },
-      { type: 'image', src: 'projects/jobmagnet/jm4.jpeg' },
-  ] },
+      { type: 'image', src: 'projects/jobmagnet/jm4.jpeg' }
+    ]
+  },
 
-{number: '04',title: 'Watermark Removal',type: 'AI · Image Processing',desc: 'An image processing application designed to remove unwanted watermarks from images, providing users with a simple and efficient way to clean up their images.',tech: ['Python', 'Image Processing', 'Computer Vision', 'AI'],github: 'https://github.com/shehan-gunasinha/water-mark-removal',demo: '',media: [
-      { type: 'image', src: 'projects/watermark/wm1.jpeg', caption: 'automatically' },
-      { type: 'image', src: 'projects/watermark/wm2.jpeg', caption: 'manually' },
-      { type: 'video', src: 'projects/watermark/demo.mp4', caption: 'Demo' },
-    ] },
+  {
+    number: '04',
+    title: 'Watermark Removal',
+    type: 'Python · Computer Vision',
+    desc: 'An image processing application that identifies and removes unwanted watermarks using two approaches: automatic watermark detection and removal, and manual removal through user-selected regions. Developed using Python and OpenCV image processing techniques.',
+    role: 'Developer',
+    tech: ['Python', 'OpenCV', 'Computer Vision', 'Image Processing'],
+    features: [
+      'Automatic watermark detection',
+      'Automatic watermark removal',
+      'Manual watermark region selection',
+      'Image inpainting and restoration'
+    ],
+    challenges: [
+      'Identifying watermark regions accurately',
+      'Restoring image areas while minimizing visible artifacts'
+    ],
+    status: 'Completed',
+    github: 'https://github.com/shehan-gunasinha/water-mark-removal',
+    demo: '',
+    media: [
+      {
+        type: 'image',
+        src: 'projects/watermark/wm1.jpeg',
+        caption: 'Automatic Watermark Removal'
+      },
+      {
+        type: 'image',
+        src: 'projects/watermark/wm2.jpeg',
+        caption: 'Manual Watermark Removal'
+      },
+      {
+        type: 'video',
+        src: 'projects/watermark/demo.mp4',
+        caption: 'Project Demo'
+      }
+    ]
+  },
 
-  { number: '05', title: 'Distributed Cache Invalidation', type: 'Backend · Messaging', desc: 'Implemented a Kafka-based cache invalidation broadcast approach to help synchronize cache-clearing events across application instances in a distributed environment.', tech: ['Java', 'Kafka', 'Spring', 'Microservices'], github: '', demo: '', media: [] }
+  {
+    number: '05',
+    title: 'Distributed Cache Invalidation',
+    type: 'Backend · Distributed Systems',
+    desc: 'Designed and implemented a Kafka-based distributed cache invalidation mechanism for a multi-instance application environment. Uses event broadcasting to synchronize cache-clearing operations across application instances, helping maintain cache consistency without requiring direct instance-to-instance communication.',
+    role: 'Backend Developer',
+    tech: [
+      'Java',
+      'Spring Boot',
+      'Apache Kafka',
+      'Infinispan',
+      'Distributed Systems'
+    ],
+    features: [
+      'Kafka-based event broadcasting',
+      'Cross-instance cache invalidation',
+      'Tenant-aware cache clearing',
+      'Event-driven synchronization',
+      'Configurable cache invalidation'
+    ],
+    challenges: [
+      'Maintaining cache consistency across multiple application instances',
+      'Designing a reliable event-based communication mechanism',
+      'Handling cache invalidation events across distributed services'
+    ],
+    status: 'Implemented',
+    github: '',
+    demo: '',
+    media: []
+  }
 ];
+
 const certifications = [
   { title: 'DevOps Foundations', issuer: 'LinkedIn', date: 'Nov-2026', image: 'certificates/cert1.jpg', credential: 'https://www.linkedin.com/learning/certificates/8ead7a65a7dbd982af899631c66928de806b350d00962b38c4ac8ad1d1b5fd7e' },
   { title: 'Advanced Prompt Engineering', issuer: 'Simplilearn', date: 'Nov-2026', image: 'certificates/cert3.jpg', credential: 'https://simpli-web.app.link/e/xErjbc5WK7b' },
@@ -82,6 +223,77 @@ const highlights = [
   { value: String(skills.length).padStart(2, '0'), label: 'Core skill areas' }
 ];
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55 } } };
+
+// Ambient glow that follows the cursor across the page.
+function CursorGlow() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const selector = '.skill-card,.service-card,.cert-card,.contact-card,.stat,.project-card,.media-thumb,.button';
+    const onMove = (e) => {
+      root.style.setProperty('--mx', `${e.clientX}px`);
+      root.style.setProperty('--my', `${e.clientY}px`);
+      const el = e.target.closest?.(selector);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--gx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--gy', `${e.clientY - r.top}px`);
+      }
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
+  return <div className="cursor-glow" aria-hidden="true" />;
+}
+
+// Thin gradient bar showing how far the page has been scrolled.
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setProgress(max > 0 ? (doc.scrollTop / max) * 100 : 0);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+  return <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>;
+}
+
+// Ripple + spark burst on every pointer click.
+function ClickEffects() {
+  useEffect(() => {
+    const layer = document.createElement('div');
+    layer.className = 'click-layer';
+    document.body.appendChild(layer);
+    const onDown = (e) => {
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      layer.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 680);
+      for (let i = 0; i < 7; i += 1) {
+        const particle = document.createElement('span');
+        particle.className = 'click-particle';
+        const angle = (Math.PI * 2 * i) / 7 + Math.random() * 0.6;
+        const distance = 16 + Math.random() * 26;
+        particle.style.left = `${e.clientX}px`;
+        particle.style.top = `${e.clientY}px`;
+        particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+        layer.appendChild(particle);
+        setTimeout(() => particle.remove(), 620);
+      }
+    };
+    window.addEventListener('pointerdown', onDown);
+    return () => { window.removeEventListener('pointerdown', onDown); layer.remove(); };
+  }, []);
+  return null;
+}
+
 function SectionTitle({ eyebrow, title, text }) { return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div> }
 function ContactLinks() {
   return <div className="contact-links">
@@ -99,6 +311,16 @@ function Portrait() {
       {ok ? <img src={asset(PROFILE.photo)} alt={`Portrait of ${PROFILE.name}`} onError={() => setOk(false)} /> : <div className="portrait-fallback"><span className="gradient-text">{PROFILE.initials}</span><small>Add public/profile.jpg</small></div>}
     </div>
     <div className="portrait-badge"><span className="code-purple">const</span> <span className="code-blue">me</span> = <span className="code-green">'builder'</span>;</div>
+  </div>;
+}
+function HeroBackdrop() {
+  const [ok, setOk] = useState(true);
+  if (!PROFILE.video || !ok) return null;
+  return <div className="hero-video" aria-hidden="true">
+    <video autoPlay muted loop playsInline preload="metadata" onError={() => setOk(false)}>
+      <source src={asset(PROFILE.video)} type="video/mp4" />
+    </video>
+    <span className="hero-video-shade" />
   </div>;
 }
 const thumbOf = (m) => m.type === 'youtube' ? `https://img.youtube.com/vi/${m.src}/hqdefault.jpg` : m.poster ? asset(m.poster) : asset(m.src);
@@ -138,10 +360,15 @@ function App() {
   const [lb, setLb] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const toggleProject = (title) => setSelectedProject((current) => current === title ? null : title);
-  return <div className="site-shell">
+  return <>
+    <CursorGlow/>
+    <ScrollProgress/>
+    <ClickEffects/>
+    <div className="site-shell">
     <header className="nav"><a className="brand" href="#home"><span className="brand-mark">SG</span><span>Shehan<span className="accent">.</span></span></a><nav><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact" className="nav-contact">Let's talk <ArrowUpRight size={15}/></a></nav></header>
     <main>
       <section id="home" className="hero">
+        <HeroBackdrop/>
         <div className="hero-grid"><motion.div initial="hidden" animate="visible" variants={reveal}>
           <div className="availability"><span className="pulse"/> Open to opportunities</div>
           <h1>Building software<br/>that <span className="gradient-text">solves problems.</span></h1>
@@ -165,7 +392,19 @@ function App() {
     </main>
     <footer><a className="brand" href="#home"><span className="brand-mark">SG</span><span>Shehan<span className="accent">.</span></span></a><span>Designed & built with care.</span><div className="footer-social">{contactLinks.map(({ label, icon: Icon, href, external }) => <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}><Icon size={17}/> {label}</a>)}</div></footer>
     <Lightbox state={lb} onChange={setLb}/>
-  </div>
+    </div>
+  </>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
+
+const preloader = document.getElementById('preloader');
+if (preloader) {
+  const wait = Math.max(0, 900 - performance.now());
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    setTimeout(() => {
+      preloader.classList.add('is-hidden');
+      setTimeout(() => preloader.remove(), 700);
+    }, wait);
+  }));
+}
