@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Linkedin, Mail, Download, Code2, Server, Workflow, Database, Terminal, Sparkles, BriefcaseBusiness, GraduationCap, ExternalLink, Award, Play, X, ChevronLeft, ChevronRight, Images } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Download, Code2, Server, Workflow, Database, Terminal, Sparkles, BriefcaseBusiness, GraduationCap, ExternalLink, Award, Play, X, ChevronLeft, ChevronRight, Menu } from 'lucide-react';
 import './style.css';
 
 // Files in /public are referenced through this helper so they work on any hosting path.
 const asset = (p) => (/^(https?:)?\/\//.test(p) ? p : import.meta.env.BASE_URL + p.replace(/^\//, ''));
 
+// True on touch devices and for people who asked their OS to reduce motion.
+const prefersCalm = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches;
+
 const PROFILE = {
   photo: 'profile/profile.jpg',
-  video: 'profile/profile-video.mp4',
+//   video: 'profile/profile-video.mp4',
   initials: 'SG',
   name: 'Shehan Gunasinha',
   role: 'Software Engineer',
@@ -17,17 +22,30 @@ const PROFILE = {
   email: 'shehangunasinha814@gmail.com',
   github: 'https://github.com/shehan-gunasinha',
   linkedin: 'https://www.linkedin.com/in/shehan-gunasinha-13b754290/',
+  // Keep this filename in sync with /public/profile.
   resume: 'profile/Shehan_gunasinha_CV.pdf'
 };
+
+const navLinks = [
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certifications' }
+];
+
 const contactLinks = [
   { label: 'GitHub', value: 'github.com/shehan-gunasinha', hint: 'Browse my projects and repositories', icon: Github, href: PROFILE.github, external: true },
   { label: 'LinkedIn', value: 'linkedin.com/in/shehan-gunasinha', hint: 'Connect with me professionally', icon: Linkedin, href: PROFILE.linkedin, external: true },
   { label: 'Email', value: PROFILE.email, hint: 'Send me a message directly', icon: Mail, href: `mailto:${PROFILE.email}`, external: false }
 ];
+
+// Only list tools you are comfortable being asked about in an interview.
 const skills = [
   { icon: Code2, title: 'Languages & Frontend', items: ['Java', 'JavaScript', 'React', 'HTML', 'CSS'] },
   { icon: Server, title: 'Backend & Frameworks', items: ['Spring Boot', 'REST APIs', 'Microservices', 'JPA / Hibernate'] },
-  { icon: Database, title: 'Databases & Messaging', items: ['PostgreSQL', 'MySQL', 'Kafka', 'SQL'] },
+  { icon: Database, title: 'Data, Caching & Messaging', items: ['PostgreSQL', 'MySQL', 'SQL', 'Kafka', 'Redis', 'Infinispan'] },
   { icon: Workflow, title: 'Tools & Automation', items: ['Git', 'Docker', 'n8n', 'Maven', 'IntelliJ IDEA'] }
 ];
 
@@ -57,29 +75,16 @@ const projects = [
       { type: 'image', src: 'projects/careermat-ai/cm1.png' },
       { type: 'image', src: 'projects/careermat-ai/cm2.png' },
       { type: 'image', src: 'projects/careermat-ai/cm3.png' },
-      {
-        type: 'video',
-        src: 'projects/careermat-ai/cm_demo.mp4',
-        caption: 'Project Demo'
-      }
+      { type: 'video', src: 'projects/careermat-ai/cm_demo.mp4', caption: 'Project Demo' }
     ]
   },
-
   {
     number: '02',
     title: 'Smart Canteen Management',
     type: 'Full-Stack · IoT Application',
     desc: 'A smart canteen management system designed to streamline food ordering, payments, and daily canteen operations. Integrates RFID-based payments, fingerprint authentication, ESP32-CAM queue monitoring, and a Flutter mobile application for convenient and efficient canteen services.',
     role: 'Team Project · Full-Stack & IoT Development',
-    tech: [
-      'Java',
-      'Spring Boot',
-      'Flutter',
-      'MariaDB',
-      'ESP32',
-      'RFID',
-      'IoT'
-    ],
+    tech: ['Java', 'Spring Boot', 'Flutter', 'MariaDB', 'ESP32', 'RFID', 'IoT'],
     features: [
       'RFID-based cashless payments',
       'Fingerprint-based authentication',
@@ -102,7 +107,6 @@ const projects = [
       { type: 'image', src: 'projects/3yp/cms4.jpg' }
     ]
   },
-
   {
     number: '03',
     title: 'JobMagnet',
@@ -128,7 +132,6 @@ const projects = [
       { type: 'image', src: 'projects/jobmagnet/jm4.jpeg' }
     ]
   },
-
   {
     number: '04',
     title: 'Watermark Removal',
@@ -150,37 +153,18 @@ const projects = [
     github: 'https://github.com/shehan-gunasinha/water-mark-removal',
     demo: '',
     media: [
-      {
-        type: 'image',
-        src: 'projects/watermark/wm1.jpeg',
-        caption: 'Automatic Watermark Removal'
-      },
-      {
-        type: 'image',
-        src: 'projects/watermark/wm2.jpeg',
-        caption: 'Manual Watermark Removal'
-      },
-      {
-        type: 'video',
-        src: 'projects/watermark/demo.mp4',
-        caption: 'Project Demo'
-      }
+      { type: 'image', src: 'projects/watermark/wm1.jpeg', caption: 'Automatic Watermark Removal' },
+      { type: 'image', src: 'projects/watermark/wm2.jpeg', caption: 'Manual Watermark Removal' },
+      { type: 'video', src: 'projects/watermark/demo.mp4', caption: 'Project Demo' }
     ]
   },
-
   {
     number: '05',
     title: 'Distributed Cache Invalidation',
     type: 'Backend · Distributed Systems',
     desc: 'Designed and implemented a Kafka-based distributed cache invalidation mechanism for a multi-instance application environment. Uses event broadcasting to synchronize cache-clearing operations across application instances, helping maintain cache consistency without requiring direct instance-to-instance communication.',
     role: 'Backend Developer',
-    tech: [
-      'Java',
-      'Spring Boot',
-      'Apache Kafka',
-      'Infinispan',
-      'Distributed Systems'
-    ],
+    tech: ['Java', 'Spring Boot', 'Apache Kafka', 'Infinispan', 'Distributed Systems'],
     features: [
       'Kafka-based event broadcasting',
       'Cross-instance cache invalidation',
@@ -194,39 +178,57 @@ const projects = [
       'Handling cache invalidation events across distributed services'
     ],
     status: 'Implemented',
+    note: 'Built during my internship. Source code is proprietary and not publicly available.',
     github: '',
     demo: '',
     media: []
   }
 ];
 
+// Newest first.
 const certifications = [
+  { title: 'Artificial Intelligence for Cybersecurity', issuer: 'LinkedIn', date: 'Dec-2026', image: 'certificates/cert4.jpg', credential: 'https://www.linkedin.com/learning/certificates/a5372a98c09c6dcfc7ea737da23fd7280996d42de331cc6213e1ac6a4325520a' },
   { title: 'DevOps Foundations', issuer: 'LinkedIn', date: 'Nov-2026', image: 'certificates/cert1.jpg', credential: 'https://www.linkedin.com/learning/certificates/8ead7a65a7dbd982af899631c66928de806b350d00962b38c4ac8ad1d1b5fd7e' },
   { title: 'Advanced Prompt Engineering', issuer: 'Simplilearn', date: 'Nov-2026', image: 'certificates/cert3.jpg', credential: 'https://simpli-web.app.link/e/xErjbc5WK7b' },
   { title: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services (AWS)', date: 'Nov-2026', image: 'certificates/cert2.jpg', credential: '' },
-  { title: 'Artificial Intelligence for Cybersecurity', issuer: 'LinkedIn', date: 'Dec-2026', image: 'certificates/cert4.jpg', credential: 'https://www.linkedin.com/learning/certificates/a5372a98c09c6dcfc7ea737da23fd7280996d42de331cc6213e1ac6a4325520a' },
+  {title: 'n8n Academy - N8N101 Foundations Course',issuer: 'n8n',date: 'Dec-2026',image: 'certificates/cert5.jpg',credential: 'https://badges.n8n.io/1bf3a3a2-6c84-46c5-9392-e038daaad57c#acc.SdAcQ5Hi'}
 
-  // image: 'certs/name.png'  credential: 'https://verify-link'
 ];
-const experience = [{ role: 'Software Engineering Intern', company: 'FineXa Tech (Pvt) Ltd', period: '2026', details: ['Contributed to Order Management System (OMS) development and maintenance.', 'Worked with Java, Spring-based services, database operations, and messaging-oriented architecture.', 'Investigated issues and implemented backend improvements with attention to reliability and maintainability.'] }];
+
+// Add real numbers to these bullets where you have them (instances, test counts, etc.).
+const experience = [{
+  role: 'Software Engineering Intern',
+  company: 'Finexa Tech (Pvt) Ltd',
+  period: '2026',
+  details: [
+    'Worked on the Order Management System (OMS) of an electronic trading platform, using Java, Spring-based services, and messaging-oriented architecture.',
+    'Designed a Kafka-based cache invalidation mechanism that keeps Infinispan caches consistent across application instances without direct instance-to-instance calls.',
+    'Investigated production-style issues in end-of-day and pre-open processing and implemented fixes with a focus on reliability and maintainability.',
+    'Wrote integration tests for FIX order forwarding and execution flows, and took part in code reviews.'
+  ]
+}];
 const education = [{ title: 'Bachelor of Science in Engineering — Computer Engineering', place: 'University of Peradeniya', period: '2022 – 2026' }];
+
 const services = [
   { icon: Server, title: 'Backend Development', desc: 'REST APIs, Spring Boot services, and reliable data workflows built for maintainability.' },
   { icon: Code2, title: 'Full-Stack Applications', desc: 'Practical web apps with clean React interfaces connected to solid backend systems.' },
   { icon: Sparkles, title: 'Automation & AI', desc: 'Workflow automation and AI-assisted tools that reduce repetitive work.' },
   { icon: Database, title: 'Data & Messaging', desc: 'Database design and event-driven flows using SQL, Kafka, and distributed patterns.' }
 ];
+
 const highlights = [
-  { value: String(projects.length).padStart(2, '0'), label: 'Projects & experiments' },
-  { value: String(certifications.length).padStart(2, '0'), label: 'Certifications earned' },
-  { value: String(experience.length).padStart(2, '0'), label: 'Internship experience' },
-  { value: String(skills.length).padStart(2, '0'), label: 'Core skill areas' }
+  { value: `${projects.length}`, label: 'Projects & experiments' },
+  { value: `${certifications.length}`, label: 'Certifications earned' },
+  { value: `${experience.length}`, label: 'Internship experience' },
+  { value: `${skills.length}`, label: 'Core skill areas' }
 ];
+
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55 } } };
 
-// Ambient glow that follows the cursor across the page.
+// Ambient glow that follows the cursor. Skipped on touch devices and for reduced motion.
 function CursorGlow() {
   useEffect(() => {
+    if (prefersCalm()) return;
     const root = document.documentElement;
     const selector = '.skill-card,.service-card,.cert-card,.contact-card,.stat,.project-card,.media-thumb,.button';
     const onMove = (e) => {
@@ -262,39 +264,22 @@ function ScrollProgress() {
   return <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>;
 }
 
-// Ripple + spark burst on every pointer click.
-function ClickEffects() {
+// Tracks which section is in the middle of the viewport so the nav can highlight it.
+function useActiveSection(ids) {
+  const [active, setActive] = useState('');
   useEffect(() => {
-    const layer = document.createElement('div');
-    layer.className = 'click-layer';
-    document.body.appendChild(layer);
-    const onDown = (e) => {
-      const ripple = document.createElement('span');
-      ripple.className = 'click-ripple';
-      ripple.style.left = `${e.clientX}px`;
-      ripple.style.top = `${e.clientY}px`;
-      layer.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 680);
-      for (let i = 0; i < 7; i += 1) {
-        const particle = document.createElement('span');
-        particle.className = 'click-particle';
-        const angle = (Math.PI * 2 * i) / 7 + Math.random() * 0.6;
-        const distance = 16 + Math.random() * 26;
-        particle.style.left = `${e.clientX}px`;
-        particle.style.top = `${e.clientY}px`;
-        particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
-        particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
-        layer.appendChild(particle);
-        setTimeout(() => particle.remove(), 620);
-      }
-    };
-    window.addEventListener('pointerdown', onDown);
-    return () => { window.removeEventListener('pointerdown', onDown); layer.remove(); };
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    return () => observer.disconnect();
   }, []);
-  return null;
+  return active;
 }
 
 function SectionTitle({ eyebrow, title, text }) { return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div> }
+
 function ContactLinks() {
   return <div className="contact-links">
     {contactLinks.map(({ label, value, hint, icon: Icon, href, external }) => <a className="contact-card" key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
@@ -304,17 +289,24 @@ function ContactLinks() {
     </a>)}
   </div>;
 }
+
 function Portrait() {
   const [ok, setOk] = useState(true);
   return <div className="portrait">
     <div className="portrait-frame">
-      {ok ? <img src={asset(PROFILE.photo)} alt={`Portrait of ${PROFILE.name}`} onError={() => setOk(false)} /> : <div className="portrait-fallback"><span className="gradient-text">{PROFILE.initials}</span><small>Add public/profile.jpg</small></div>}
+      {ok
+        ? <img src={asset(PROFILE.photo)} alt={`Portrait of ${PROFILE.name}`} onError={() => setOk(false)} />
+        : <div className="portrait-fallback"><span className="gradient-text">{PROFILE.initials}</span></div>}
     </div>
     <div className="portrait-badge"><span className="code-purple">const</span> <span className="code-blue">me</span> = <span className="code-green">'builder'</span>;</div>
   </div>;
 }
+
+// Background video is skipped on phones and for reduced motion to save bandwidth.
 function HeroBackdrop() {
-  const [ok, setOk] = useState(true);
+  const [ok, setOk] = useState(
+    () => !window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches
+  );
   if (!PROFILE.video || !ok) return null;
   return <div className="hero-video" aria-hidden="true">
     <video autoPlay muted loop playsInline preload="metadata" onError={() => setOk(false)}>
@@ -323,25 +315,43 @@ function HeroBackdrop() {
     <span className="hero-video-shade" />
   </div>;
 }
+
 const thumbOf = (m) => m.type === 'youtube' ? `https://img.youtube.com/vi/${m.src}/hqdefault.jpg` : m.poster ? asset(m.poster) : asset(m.src);
+
 function MediaStrip({ items, label, open }) {
   return <div className="media-strip" aria-label={`${label} media`}>
-    {items.map((m, i) => <button className="media-thumb" key={m.src} onClick={() => open(i)} aria-label={`Open ${m.caption || m.type} for ${label}`}>
+    {items.map((m, i) => <button className="media-thumb" key={m.src} onClick={(e) => { e.stopPropagation(); open(i); }} aria-label={`Open ${m.caption || m.type} for ${label}`}>
       {m.type === 'video' && !m.poster ? <video src={asset(m.src)} preload="metadata" muted playsInline /> : <img src={thumbOf(m)} alt="" loading="lazy" />}
       {m.type !== 'image' && <span className="media-play"><Play size={16} fill="currentColor" /></span>}
       {m.caption && <span className="media-cap">{m.caption}</span>}
     </button>)}
   </div>;
 }
+
+function ProjectDetails({ project }) {
+  return <div className="project-details" onClick={(e) => e.stopPropagation()}>
+    <div className="detail-meta">
+      <span className={`status status-${project.status.trim().toLowerCase().replace(/\s+/g, '-')}`}>{project.status.trim()}</span>
+      <span>{project.role}</span>
+    </div>
+    <div className="detail-cols">
+      <div><h4>Key features</h4><ul>{project.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
+      <div><h4>Challenges solved</h4><ul>{project.challenges.map((c) => <li key={c}>{c}</li>)}</ul></div>
+    </div>
+    {project.note && <p className="detail-note">{project.note}</p>}
+  </div>;
+}
+
 function Lightbox({ state, onChange }) {
   const close = () => onChange(null);
   const go = (d) => onChange({ ...state, index: (state.index + d + state.items.length) % state.items.length });
   useEffect(() => {
     if (!state) return;
     const key = (e) => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
-    document.body.style.overflow = 'hidden'; window.addEventListener('keydown', key);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', key);
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', key); };
-  });
+  }, [state]);
   if (!state) return null;
   const m = state.items[state.index];
   return <div className="lightbox" role="dialog" aria-modal="true" aria-label={state.title} onClick={close}>
@@ -356,42 +366,136 @@ function Lightbox({ state, onChange }) {
     {state.items.length > 1 && <button className="lb-btn lb-next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next"><ChevronRight size={22} /></button>}
   </div>;
 }
+
 function App() {
   const [lb, setLb] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const active = useActiveSection(navLinks.map((l) => l.id));
   const toggleProject = (title) => setSelectedProject((current) => current === title ? null : title);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return <>
-    <CursorGlow/>
-    <ScrollProgress/>
-    <ClickEffects/>
+    <CursorGlow />
+    <ScrollProgress />
     <div className="site-shell">
-    <header className="nav"><a className="brand" href="#home"><span className="brand-mark">SG</span><span>Shehan<span className="accent">.</span></span></a><nav><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact" className="nav-contact">Let's talk <ArrowUpRight size={15}/></a></nav></header>
-    <main>
-      <section id="home" className="hero">
-        <HeroBackdrop/>
-        <div className="hero-grid"><motion.div initial="hidden" animate="visible" variants={reveal}>
-          <div className="availability"><span className="pulse"/> Open to opportunities</div>
-          <h1>Building software<br/>that <span className="gradient-text">solves problems.</span></h1>
-          <p className="hero-copy">Hi, I'm <strong>{PROFILE.name}</strong> — a software engineer interested in backend development, full-stack applications, and practical AI & automation.</p>
-          <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button secondary" href={asset(PROFILE.resume)}><Download size={16}/> Resume</a></div>
-          <div className="socials">{contactLinks.map(({ label, icon: Icon, href, external }) => <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}><Icon size={18}/> {label}</a>)}</div>
-        </motion.div><motion.div className="hero-art" initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8 }}><div className="orb orb-one"/><div className="orb orb-two"/><Portrait/><div className="floating-chip chip-top"><Terminal size={16}/> Backend Development</div><div className="floating-chip chip-bottom"><Workflow size={16}/> Automation & AI</div></motion.div></div>
-{/*         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line"/><span>01 / 05</span></div> */}
-      </section>
-      <section id="about" className="section about"><SectionTitle eyebrow="A LITTLE ABOUT ME" title="Curiosity drives my code."/><div className="about-layout"><p className="about-large">I’m an engineering graduate who loves learning how things work — and making them work better.</p><div className="about-text"><p>My interests span backend engineering, modern web development, distributed systems, and workflow automation. I enjoy collaborating, exploring unfamiliar technologies, and building applications with real value.</p><p>I'm currently looking for opportunities where I can contribute, learn from experienced engineers, and grow into a stronger developer.</p><a className="text-link" href="#contact">Get in touch <ArrowUpRight size={16}/></a></div></div><div className="stats-row">{highlights.map(h => <div className="stat" key={h.label}><strong>{h.value}</strong><span>{h.label}</span></div>)}</div></section>
-      <section id="services" className="section services"><SectionTitle eyebrow="HOW I CAN HELP" title="What I do." text="A few ways I can contribute to a team or project."/><div className="service-grid">{services.map((s,i)=><motion.article className="service-card" key={s.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} transition={{delay:i*.07}}><div className="service-icon"><s.icon size={20}/></div><h3>{s.title}</h3><p>{s.desc}</p><span className="service-line"/></motion.article>)}</div></section>
-      <section id="skills" className="section skills"><SectionTitle eyebrow="MY TOOLKIT" title="Technologies I work with." text="Tools and technologies I've used across coursework, personal projects, and professional experience."/><div className="skill-grid">{skills.map((s,i)=><motion.article className="skill-card" key={s.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} transition={{delay:i*.07}}><div className="skill-icon"><s.icon size={20}/></div><h3>{s.title}</h3><div className="tags">{s.items.map(item=><span key={item}>{item}</span>)}</div></motion.article>)}</div></section>
-      <section id="projects" className="section projects"><SectionTitle eyebrow="SELECTED WORK" title="Projects & experiments." text="A selection of projects where I explored ideas, solved problems, and put technology into practice."/><div className="project-list">{projects.map((p,i)=><motion.article className={`project-card${selectedProject === p.title ? ' is-selected' : ''}`} key={p.title} initial="hidden" whileInView="visible" viewport={{once:true}} variants={reveal} tabIndex={0} aria-current={selectedProject === p.title ? 'true' : undefined} onClick={() => toggleProject(p.title)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleProject(p.title); } }}><div className="project-number">{p.number}</div><div className="project-main"><span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.desc}</p><div className="tags">{p.tech.map(t=><span key={t}>{t}</span>)}</div>{p.media.length>0 && <MediaStrip items={p.media} label={p.title} open={(i)=>setLb({items:p.media,index:i,title:p.title})}/>}</div><div className="project-links">{p.github && <a href={p.github} target="_blank" rel="noreferrer" aria-label={`GitHub ${p.title}`}><Github size={18}/></a>}{p.demo && <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`Demo ${p.title}`}><ExternalLink size={18}/></a>}<span className="project-arrow"><ArrowUpRight size={20}/></span></div></motion.article>)}</div></section>
-      <section id="experience" className="section experience"><SectionTitle eyebrow="MY JOURNEY" title="Experience & education."/><div className="timeline"><div className="timeline-label"><BriefcaseBusiness size={18}/> Experience</div>{experience.map(e=><article className="timeline-item" key={e.company}><div className="timeline-dot"/><div className="timeline-top"><h3>{e.role}</h3><span>{e.period}</span></div><h4>{e.company}</h4><ul>{e.details.map(d=><li key={d}>{d}</li>)}</ul></article>)}<div className="timeline-label education-label"><GraduationCap size={18}/> Education</div>{education.map(e=><article className="timeline-item" key={e.place}><div className="timeline-dot"/><div className="timeline-top"><h3>{e.title}</h3><span>{e.period}</span></div><h4>{e.place}</h4></article>)}</div></section>
-      <section id="certifications" className="section certs"><SectionTitle eyebrow="PROOF OF LEARNING" title="Certifications." text="Courses and credentials that back up the skills above. Select a certificate to view it."/><div className="cert-grid">{certifications.map((c,i)=><motion.article className="cert-card" key={c.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} transition={{delay:i*.07}}>{c.image ? <button className="cert-preview" onClick={()=>setLb({items:[{type:'image',src:c.image}],index:0,title:c.title})} aria-label={`View ${c.title} certificate`}><img src={asset(c.image)} alt="" loading="lazy"/></button> : <div className="cert-preview empty"><Award size={34}/></div>}<div className="cert-body"><span className="cert-date">{c.date}</span><h3>{c.title}</h3><p>{c.issuer}</p>{c.credential && <a className="text-link" href={c.credential} target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>}</div></motion.article>)}</div></section>
-      <section id="contact" className="contact-section">
-        <div className="contact-box"><span className="eyebrow">HAVE A ROLE OR PROJECT IN MIND?</span><h2>Let's build something<br/><span className="gradient-text">meaningful.</span></h2><p>I'm open to new opportunities and conversations. Feel free to reach out.</p><a className="button primary" href={`mailto:${PROFILE.email}`}>Say hello <Mail size={17}/></a></div>
-        <div className="contact-links-heading"><span className="eyebrow">FIND ME ONLINE</span><h3>Choose the best way to reach me.</h3></div>
-        <ContactLinks />
-      </section>
-    </main>
-    <footer><a className="brand" href="#home"><span className="brand-mark">SG</span><span>Shehan<span className="accent">.</span></span></a><span>Designed & built with care.</span><div className="footer-social">{contactLinks.map(({ label, icon: Icon, href, external }) => <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}><Icon size={17}/> {label}</a>)}</div></footer>
-    <Lightbox state={lb} onChange={setLb}/>
+      <header className="nav">
+        <a className="brand" href="#home"><span className="brand-mark">SG</span><span>Shehan<span className="accent">.</span></span></a>
+        <button className="nav-toggle" onClick={() => setMenuOpen((o) => !o)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="primary-nav">
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+        <nav id="primary-nav" className={menuOpen ? 'is-open' : ''}>
+          {navLinks.map((l) => <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'active' : ''} aria-current={active === l.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{l.label}</a>)}
+          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let's talk <ArrowUpRight size={15} /></a>
+        </nav>
+      </header>
+      <main>
+        <section id="home" className="hero">
+          <HeroBackdrop />
+          <div className="hero-grid">
+            <motion.div initial="hidden" animate="visible" variants={reveal}>
+              <div className="availability"><span className="pulse" /> Open to opportunities</div>
+              <h1>Backend engineer building <span className="gradient-text">reliable systems.</span></h1>
+              <p className="hero-copy">Hi, I'm <strong>{PROFILE.name}</strong>, a computer engineering graduate with hands-on experience in electronic trading systems. I work with Java, Spring Boot, and Kafka, and I enjoy full-stack work and practical automation.</p>
+              <div className="hero-actions">
+                <a className="button primary" href="#projects">View my work <ArrowUpRight size={17} /></a>
+                <a className="button secondary" href={asset(PROFILE.resume)} download="Shehan_Gunasinha_CV.pdf"><Download size={16} /> Download CV</a>
+              </div>
+              <div className="socials">{contactLinks.map(({ label, icon: Icon, href, external }) => <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}><Icon size={18} /> {label}</a>)}</div>
+            </motion.div>
+            <motion.div className="hero-art" initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8 }}>
+              <div className="orb orb-one" /><div className="orb orb-two" />
+              <Portrait />
+              <div className="floating-chip chip-top"><Terminal size={16} /> Backend Development</div>
+              <div className="floating-chip chip-bottom"><Workflow size={16} /> Automation & AI</div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="about" className="section about">
+          <SectionTitle eyebrow="ABOUT ME" title="Curiosity drives my code." />
+          <div className="about-layout">
+            <p className="about-large">I’m a computer engineering graduate who likes understanding how systems work, then making them more reliable.</p>
+            <div className="about-text">
+              <p>During my internship I worked on the Order Management System of an electronic trading platform, where correctness and consistency matter. My interests span backend engineering, distributed systems, modern web development, and workflow automation.</p>
+              <p>I'm looking for a software engineering role where I can contribute to a team, learn from experienced engineers, and keep growing.</p>
+              <a className="text-link" href="#contact">Get in touch <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+          <div className="stats-row">{highlights.map((h) => <div className="stat" key={h.label}><strong>{h.value}</strong><span>{h.label}</span></div>)}</div>
+        </section>
+
+        <section id="services" className="section services">
+          <SectionTitle eyebrow="HOW I CAN HELP" title="What I do." text="A few ways I can contribute to a team or project." />
+          <div className="service-grid">{services.map((s, i) => <motion.article className="service-card" key={s.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * .07 }}><div className="service-icon"><s.icon size={20} /></div><h3>{s.title}</h3><p>{s.desc}</p><span className="service-line" /></motion.article>)}</div>
+        </section>
+
+        <section id="skills" className="section skills">
+          <SectionTitle eyebrow="MY TOOLKIT" title="Technologies I work with." text="Tools I've used across coursework, personal projects, and my internship." />
+          <div className="skill-grid">{skills.map((s, i) => <motion.article className="skill-card" key={s.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * .07 }}><div className="skill-icon"><s.icon size={20} /></div><h3>{s.title}</h3><div className="tags">{s.items.map((item) => <span key={item}>{item}</span>)}</div></motion.article>)}</div>
+        </section>
+
+        <section id="projects" className="section projects">
+          <SectionTitle eyebrow="SELECTED WORK" title="Projects & experiments." text="Select a project to see its features and the problems it solved." />
+          <div className="project-list">{projects.map((p) => {
+            const isOpen = selectedProject === p.title;
+            return <motion.article className={`project-card${isOpen ? ' is-selected' : ''}`} key={p.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal} tabIndex={0} onClick={() => toggleProject(p.title)} onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleProject(p.title); } }}>
+              <div className="project-number">{p.number}</div>
+              <div className="project-main">
+                <span className="project-type">{p.type}</span>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+                <div className="tags">{p.tech.map((t) => <span key={t}>{t}</span>)}</div>
+                {p.media.length > 0 && <MediaStrip items={p.media} label={p.title} open={(i) => setLb({ items: p.media, index: i, title: p.title })} />}
+                {isOpen && <ProjectDetails project={p} />}
+              </div>
+              <div className="project-links" onClick={(e) => e.stopPropagation()}>
+                {p.github && <a href={p.github} target="_blank" rel="noreferrer" aria-label={`GitHub ${p.title}`}><Github size={18} /></a>}
+                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`Demo ${p.title}`}><ExternalLink size={18} /></a>}
+                <span className="project-arrow"><ArrowUpRight size={20} /></span>
+              </div>
+            </motion.article>;
+          })}</div>
+        </section>
+
+        <section id="experience" className="section experience">
+          <SectionTitle eyebrow="MY JOURNEY" title="Experience & education." />
+          <div className="timeline">
+            <div className="timeline-label"><BriefcaseBusiness size={18} /> Experience</div>
+            {experience.map((e) => <article className="timeline-item" key={e.company}><div className="timeline-dot" /><div className="timeline-top"><h3>{e.role}</h3><span>{e.period}</span></div><h4>{e.company}</h4><ul>{e.details.map((d) => <li key={d}>{d}</li>)}</ul></article>)}
+            <div className="timeline-label education-label"><GraduationCap size={18} /> Education</div>
+            {education.map((e) => <article className="timeline-item" key={e.place}><div className="timeline-dot" /><div className="timeline-top"><h3>{e.title}</h3><span>{e.period}</span></div><h4>{e.place}</h4></article>)}
+          </div>
+        </section>
+
+        <section id="certifications" className="section certs">
+          <SectionTitle eyebrow="PROOF OF LEARNING" title="Certifications." text="Courses and credentials that back up the skills above. Select a certificate to view it." />
+          <div className="cert-grid">{certifications.map((c, i) => <motion.article className="cert-card" key={c.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * .07 }}>
+            {c.image
+              ? <button className="cert-preview" onClick={() => setLb({ items: [{ type: 'image', src: c.image }], index: 0, title: c.title })} aria-label={`View ${c.title} certificate`}><img src={asset(c.image)} alt="" loading="lazy" /></button>
+              : <div className="cert-preview empty"><Award size={34} /></div>}
+            <div className="cert-body"><span className="cert-date">{c.date}</span><h3>{c.title}</h3><p>{c.issuer}</p>{c.credential && <a className="text-link" href={c.credential} target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14} /></a>}</div>
+          </motion.article>)}</div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <div className="contact-box"><span className="eyebrow">HAVE A ROLE OR PROJECT IN MIND?</span><h2>Let's build something<br /><span className="gradient-text">meaningful.</span></h2><p>I'm open to new opportunities and conversations. Feel free to reach out.</p><a className="button primary" href={`mailto:${PROFILE.email}`}>Email me <Mail size={17} /></a></div>
+          <div className="contact-links-heading"><span className="eyebrow">FIND ME ONLINE</span><h3>Choose the best way to reach me.</h3></div>
+          <ContactLinks />
+        </section>
+      </main>
+      <footer>
+        <a className="brand" href="#home"><span className="brand-mark">SG</span><span>Shehan<span className="accent">.</span></span></a>
+        <span>© {new Date().getFullYear()} {PROFILE.name}</span>
+        <div className="footer-social">{contactLinks.map(({ label, icon: Icon, href, external }) => <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}><Icon size={17} /> {label}</a>)}</div>
+      </footer>
+      <Lightbox state={lb} onChange={setLb} />
     </div>
   </>;
 }
