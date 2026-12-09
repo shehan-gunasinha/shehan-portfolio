@@ -192,7 +192,8 @@ const certifications = [
   { title: 'Advanced Prompt Engineering', issuer: 'Simplilearn', date: 'Nov-2026', image: 'certificates/cert3.jpg', credential: 'https://simpli-web.app.link/e/xErjbc5WK7b' },
   { title: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services (AWS)', date: 'Nov-2026', image: 'certificates/cert2.jpg', credential: '' },
   {title: 'n8n Academy - N8N101 Foundations Course',issuer: 'n8n',date: 'Dec-2026',image: 'certificates/cert5.jpg',credential: 'https://badges.n8n.io/1bf3a3a2-6c84-46c5-9392-e038daaad57c#acc.SdAcQ5Hi'},
-  {title: 'Claude Academy: Claude 101',issuer: 'Anthropic',date: 'Dec-2026',image: 'certificates/cert6.jpg',credential: 'https://academy.claude.com/verify/eb40ed59af53b40d2834cdb3528ce9d8'}
+  {title: 'Claude Academy: Claude 101',issuer: 'Anthropic',date: 'Dec-2026',image: 'certificates/cert6.jpg',credential: 'https://academy.claude.com/verify/eb40ed59af53b40d2834cdb3528ce9d8'},
+  {title: 'Anthropic Claude Certified Associate Foundations (CCAO-F) Cert Prep',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert7.jpg',credential: 'https://www.linkedin.com/learning/certificates/536ccd9a9fea9732e19827108ce912c12af6cfafd8015aa94ea0656ad91ad178'},
 
 ];
 
