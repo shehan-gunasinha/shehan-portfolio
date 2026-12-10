@@ -196,6 +196,7 @@ const certifications = [
   {title: 'n8n Academy - N8N101 Foundations Course',issuer: 'n8n',date: 'Dec-2026',image: 'certificates/cert5.jpg',credential: 'https://badges.n8n.io/1bf3a3a2-6c84-46c5-9392-e038daaad57c#acc.SdAcQ5Hi'},
   {title: 'Claude Academy: Claude 101',issuer: 'Anthropic',date: 'Dec-2026',image: 'certificates/cert6.jpg',credential: 'https://academy.claude.com/verify/eb40ed59af53b40d2834cdb3528ce9d8'},
   {title: 'Anthropic Claude Certified Associate Foundations (CCAO-F) Cert Prep',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert7.jpg',credential: 'https://www.linkedin.com/learning/certificates/536ccd9a9fea9732e19827108ce912c12af6cfafd8015aa94ea0656ad91ad178'},
+  {title: 'Practical GitHub Actions',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert8.jpg',credential: 'https://www.linkedin.com/learning/certificates/822e864d9a3d592c6360e1ec5e0f128eea4c6c58f98ae311edeb013e581132b0'},
 
 ];
 
