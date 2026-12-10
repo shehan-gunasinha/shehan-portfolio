@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Linkedin, Mail, Download, Code2, Server, Workflow, Database, Terminal, Sparkles, BriefcaseBusiness, GraduationCap, ExternalLink, Award, Play, X, ChevronLeft, ChevronRight, Menu } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle, Download, Code2, Server, Workflow, Database, Terminal, Sparkles, BriefcaseBusiness, GraduationCap, ExternalLink, Award, Play, X, ChevronLeft, ChevronRight, Menu } from 'lucide-react';
 import './style.css';
 
 // Files in /public are referenced through this helper so they work on any hosting path.
@@ -32,14 +32,16 @@ const navLinks = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'activities', label: 'Activities' },
   { id: 'certifications', label: 'Certifications' }
 ];
 
 const contactLinks = [
   { label: 'GitHub', value: 'github.com/shehan-gunasinha', hint: 'Browse my projects and repositories', icon: Github, href: PROFILE.github, external: true },
   { label: 'LinkedIn', value: 'linkedin.com/in/shehan-gunasinha', hint: 'Connect with me professionally', icon: Linkedin, href: PROFILE.linkedin, external: true },
-  { label: 'Email', value: PROFILE.email, hint: 'Send me a message directly', icon: Mail, href: `mailto:${PROFILE.email}`, external: false }
-];
+  { label: 'Email', value: PROFILE.email, hint: 'Send me a message directly', icon: Mail, href: `mailto:${PROFILE.email}`, external: false },
+  { label: 'WhatsApp', value: '+94 75 526 8711', hint: 'Chat with me on WhatsApp', icon: MessageCircle, href: 'https://wa.me/94755268711', external: true },
+  ];
 
 // Only list tools you are comfortable being asked about in an interview.
 const skills = [
@@ -473,6 +475,47 @@ function App() {
             {experience.map((e) => <article className="timeline-item" key={e.company}><div className="timeline-dot" /><div className="timeline-top"><h3>{e.role}</h3><span>{e.period}</span></div><h4>{e.company}</h4><ul>{e.details.map((d) => <li key={d}>{d}</li>)}</ul></article>)}
             <div className="timeline-label education-label"><GraduationCap size={18} /> Education</div>
             {education.map((e) => <article className="timeline-item" key={e.place}><div className="timeline-dot" /><div className="timeline-top"><h3>{e.title}</h3><span>{e.period}</span></div><h4>{e.place}</h4></article>)}
+          </div>
+        </section>
+
+        <section id="activities" className="section activities">
+          <SectionTitle
+            eyebrow="BEYOND THE CLASSROOM"
+            title="University activities."
+            text="Communities and activities I've been part of during my university journey."
+          />
+
+          <div className="activity-grid">
+            <motion.article
+              className="activity-card"
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              <div className="activity-logo">
+                <img
+                  src={asset('organizations/hackers-club.jpeg')}
+                  alt="Hackers Club logo"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="activity-content">
+                <span className="activity-category">UNIVERSITY COMMUNITY</span>
+                <h3>Hackers Club (2024-2025)</h3>
+                <h4>University of Peradeniya</h4>
+                <span className="activity-role">Member</span>
+
+                <p>
+                  Member of the Hackers Club at the University of Peradeniya,
+                  engaging with the university's technology and computing
+                  community.
+                </p>
+              </div>
+
+              <div className="activity-number">01</div>
+            </motion.article>
           </div>
         </section>
 
