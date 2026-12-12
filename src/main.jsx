@@ -193,10 +193,11 @@ const certifications = [
   { title: 'DevOps Foundations', issuer: 'LinkedIn', date: 'Nov-2026', image: 'certificates/cert1.jpg', credential: 'https://www.linkedin.com/learning/certificates/8ead7a65a7dbd982af899631c66928de806b350d00962b38c4ac8ad1d1b5fd7e' },
   { title: 'Advanced Prompt Engineering', issuer: 'Simplilearn', date: 'Nov-2026', image: 'certificates/cert3.jpg', credential: 'https://simpli-web.app.link/e/xErjbc5WK7b' },
   { title: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services (AWS)', date: 'Nov-2026', image: 'certificates/cert2.jpg', credential: '' },
-  {title: 'n8n Academy - N8N101 Foundations Course',issuer: 'n8n',date: 'Dec-2026',image: 'certificates/cert5.jpg',credential: 'https://badges.n8n.io/1bf3a3a2-6c84-46c5-9392-e038daaad57c#acc.SdAcQ5Hi'},
-  {title: 'Claude Academy: Claude 101',issuer: 'Anthropic',date: 'Dec-2026',image: 'certificates/cert6.jpg',credential: 'https://academy.claude.com/verify/eb40ed59af53b40d2834cdb3528ce9d8'},
-  {title: 'Anthropic Claude Certified Associate Foundations (CCAO-F) Cert Prep',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert7.jpg',credential: 'https://www.linkedin.com/learning/certificates/536ccd9a9fea9732e19827108ce912c12af6cfafd8015aa94ea0656ad91ad178'},
-  {title: 'Practical GitHub Actions',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert8.jpg',credential: 'https://www.linkedin.com/learning/certificates/822e864d9a3d592c6360e1ec5e0f128eea4c6c58f98ae311edeb013e581132b0'},
+  { title: 'n8n Academy - N8N101 Foundations Course',issuer: 'n8n',date: 'Dec-2026',image: 'certificates/cert5.jpg',credential: 'https://badges.n8n.io/1bf3a3a2-6c84-46c5-9392-e038daaad57c#acc.SdAcQ5Hi'},
+  { title: 'Claude Academy: Claude 101',issuer: 'Anthropic',date: 'Dec-2026',image: 'certificates/cert6.jpg',credential: 'https://academy.claude.com/verify/eb40ed59af53b40d2834cdb3528ce9d8'},
+  { title: 'Anthropic Claude Certified Associate Foundations (CCAO-F) Cert Prep',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert7.jpg',credential: 'https://www.linkedin.com/learning/certificates/536ccd9a9fea9732e19827108ce912c12af6cfafd8015aa94ea0656ad91ad178'},
+  { title: 'Practical GitHub Actions',issuer: 'LinkedIn',date: 'Dec-2026',image: 'certificates/cert8.jpg',credential: 'https://www.linkedin.com/learning/certificates/822e864d9a3d592c6360e1ec5e0f128eea4c6c58f98ae311edeb013e581132b0'},
+  { title: 'From Basics to GenAI Practice',issuer: 'NVIDIA',date: 'Dec-2026',image: 'certificates/cert9.jpg',credential:''},
 
 ];
 
@@ -406,7 +407,7 @@ function App() {
           <div className="hero-grid">
             <motion.div initial="hidden" animate="visible" variants={reveal}>
               <div className="availability"><span className="pulse" /> Open to opportunities</div>
-              <h1>Backend engineer building <span className="gradient-text">reliable systems.</span></h1>
+              <h1>Software engineer building <span className="gradient-text">reliable systems.</span></h1>
               <p className="hero-copy">Hi, I'm <strong>{PROFILE.name}</strong>, a computer engineering graduate with hands-on experience in electronic trading systems. I work with Java, Spring Boot, and Kafka, and I enjoy full-stack work and practical automation.</p>
               <div className="hero-actions">
                 <a className="button primary" href="#projects">View my work <ArrowUpRight size={17} /></a>
